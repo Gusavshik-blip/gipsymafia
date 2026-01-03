@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GipsyMafia</title>
+<style>
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,sans-serif;
+  background:radial-gradient(circle at top,#5a0f16,#0e0204);
+  color:#fff;
+}
+header{text-align:center;padding:12px;}
+button{
+  background:#d10f18;color:white;border:none;
+  padding:14px 22px;font-size:18px;border-radius:14px;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  grid-template-rows:repeat(5,1fr);
+  gap:8px;padding:8px;
+}
+.player{
+  background:black;border-radius:14px;
+  height:120px;display:flex;
+  align-items:flex-end;justify-content:center;
+}
+.nick{
+  width:100%;
+  background:linear-gradient(to top,rgba(0,0,0,.85),transparent);
+  text-align:center;padding:6px 0;font-size:14px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h2>GipsyMafia</h2>
+  <div id="status">Нажмите «Начать игру»</div>
+</header>
+
+<div style="text-align:center">
+  <button onclick="startGame()">Начать игру</button>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<script>
+let players=[];
+function startGame(){
+  players=[];
+  for(let i=1;i<=10;i++){
+    players.push({id:i,alive:true});
+  }
+  document.getElementById('status').innerText='Игра идёт';
+  render();
+}
+function render(){
+  const g=document.getElementById('grid');
+  g.innerHTML='';
+  players.forEach(p=>{
+    const d=document.createElement('div');
+    d.className='player';
+    d.onclick=()=>{p.alive=!p.alive;render();}
+    if(!p.alive)d.style.opacity=.3;
+    d.innerHTML='<div class="nick">Игрок '+p.id+'</div>';
+    g.appendChild(d);
+  });
+}
+</script>
+
+</body>
+</html>
